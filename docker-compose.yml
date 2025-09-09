@@ -1,0 +1,98 @@
+version: '3.9'
+
+services:
+  # ---------------- Preguntas Service ----------------
+  questions-postgres:
+    image: postgres:15
+    container_name: questions-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: questions_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - questions_data:/var/lib/postgresql/data
+
+  questions-service:
+    build: ./questions-service
+    container_name: questions-service
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./questions-service/.env
+    depends_on:
+      - questions-postgres
+
+  # ---------------- Encuestados Service ----------------
+  encuestados-postgres:
+    image: postgres:15
+    container_name: encuestados-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: encuestados_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - encuestados_data:/var/lib/postgresql/data
+
+  encuestados-service:
+    build: ./encuestados-service
+    container_name: encuestados-service
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./encuestados-service/.env
+    depends_on:
+      - encuestados-postgres
+
+  # ---------------- Users Service ----------------
+  users-service:
+    build: ./users-service
+    container_name: users-service
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./users-service/.env
+
+  # ---------------- Encuestas Service ----------------
+  encuestas-postgres:
+    image: postgres:15
+    container_name: encuestas-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: encuestas_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - encuestas_data:/var/lib/postgresql/data
+
+  encuestas-service:
+    build: ./encuestas-service
+    container_name: encuestas-service
+    ports:
+      - "3003:3003"
+    env_file:
+      - ./encuestas-service/.env
+    depends_on:
+      - encuestas-postgres
+
+  # ---------------- Frontend ----------------
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - questions-service
+      - encuestados-service
+      - encuestas-service
+      - users-service
+
+volumes:
+  questions_data:
+  encuestados_data:
+  encuestas_data:
+

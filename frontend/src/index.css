@@ -1,0 +1,279 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Contenedor principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #242424; /* Fondo general oscuro */
+  color: white;
+}
+
+/* Barra de navegación superior */
+.top-nav {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background-color: #333;
+}
+
+.top-nav button {
+  flex: 1; /* cada botón toma el mismo espacio */
+  padding: 8px 0;
+  cursor: pointer;
+  border: 1px solid #555;
+  background-color: #444;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  transition: background-color 0.25s;
+}
+
+.top-nav button:hover {
+  background-color: #646cff;
+}
+
+.top-nav button.active {
+  background-color: #646cff;
+  border-color: #535bf2;
+  color: white;
+}
+
+/* Contenedor de la pantalla activa */
+.screen-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Login Screen */
+.login-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-form {
+  background-color: #333;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-form h2 {
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background-color: #444;
+  color: white;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #646cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+button:hover {
+  background-color: #535bf2;
+}
+
+.survey-button {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  border: 1px solid #535bf2;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #646cff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.survey-button:hover {
+  background-color: #535bf2;
+  color: white;
+}
+
+/* Encuestas, Encuestados y Preguntas */
+.encuestas-container,
+.encuestados-container,
+.preguntas-container {
+  max-width: 800px;
+  width: 100%;
+  background-color: #333;
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem auto;
+}
+
+.encuestas-form,
+.encuestas-list,
+.encuestados-list,
+.preguntas-form,
+.preguntas-list {
+  padding: 1.5rem;
+  background-color: #444;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* Tablas y columnas */
+.encuestados-table,
+.table {
+  display: flex;
+  flex-direction: column;
+}
+
+.table-header,
+.table-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #555;
+}
+
+.table-header {
+  font-weight: bold;
+  background-color: #555;
+  border-radius: 4px;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.column {
+  flex: 1;
+}
+
+.column.full-width {
+  flex: 3;
+}
+
+.column.actions {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.edit-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background-color: #444;
+  color: white;
+  box-sizing: border-box;
+}
+
